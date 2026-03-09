@@ -1,8 +1,10 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
-using osu.Framework.Platform;
 using ScoreSimulator;
 
-var host = new HeadlessGameHost();
+var replayPath = "replay.osr";
+var beatmapPath = "beatmap.osu";
 
-host.Run(new SimulatorGame());
+var result = await JudgementSimulator.Simulate(replayPath, beatmapPath);
+
+Console.WriteLine(result.ScoreInfo);
